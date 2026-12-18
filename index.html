@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CoverNova — 1-Minute Executive Video Pitch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy-950: #0b152a;
+        --navy-900: #14233f;
+        --navy-800: #1f3256;
+        --sky-500: #0ea5e9;
+        --sky-600: #0284c7;
+        --emerald-500: #10b981;
+        --amber-500: #f59e0b;
+        --red-500: #ef4444;
+        --surface: #ffffff;
+        --border: rgba(255, 255, 255, 0.14);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at 15% 15%, #162c54 0%, #0b152a 55%, #060d1c 100%);
+        color: #f8fafc;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 16px 32px;
+      }
+      .shell {
+        width: 100%;
+        max-width: 1180px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 18px;
+        letter-spacing: -0.02em;
+      }
+      .brand span { color: #7dd3fc; }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(14, 165, 233, 0.14);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        color: #bae6fd;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .stage-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        box-shadow: 0 28px 80px -24px rgba(0, 0, 0, 0.78);
+        background: #0b152a;
+      }
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .play-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: rgba(7, 14, 28, 0.45);
+        backdrop-filter: blur(4px);
+        transition: opacity 0.25s ease;
+        cursor: pointer;
+      }
+      .play-overlay.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .big-play {
+        width: 82px;
+        height: 82px;
+        border-radius: 999px;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 18px 42px rgba(14, 165, 233, 0.45);
+        transition: transform 0.18s ease;
+      }
+      .play-overlay:hover .big-play { transform: scale(1.07); }
+      .controls {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: rgba(20, 35, 63, 0.75);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(12px);
+      }
+      .timeline-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .timecode {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: #cbd5e1;
+        min-width: 92px;
+      }
+      input[type="range"] {
+        flex: 1;
+        accent-color: #38bdf8;
+        cursor: pointer;
+      }
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .btn-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      button {
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: 9px;
+        padding: 8px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.08);
+        color: #f8fafc;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); }
+      button:disabled { opacity: 0.45; cursor: not-allowed; }
+      button.primary {
+        background: #ffffff;
+        color: #0b152a;
+        border-color: #ffffff;
+      }
+      button.primary:hover:not(:disabled) { background: #e0f2fe; }
+      button.export-btn {
+        background: linear-gradient(135deg, #059669, #0284c7);
+        border-color: rgba(255, 255, 255, 0.25);
+        color: #ffffff;
+      }
+      button.export-btn:hover:not(:disabled) { filter: brightness(1.1); }
+      .scene-pills {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+        gap: 8px;
+      }
+      .scene-pill {
+        text-align: left;
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: rgba(15, 23, 42, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .scene-pill.active {
+        background: rgba(14, 165, 233, 0.18);
+        border-color: rgba(56, 189, 248, 0.65);
+      }
+      .scene-pill .t {
+        display: block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: #7dd3fc;
+      }
+      .scene-pill .l {
+        display: block;
+        margin-top: 2px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #f1f5f9;
+      }
+      .status-line {
+        font-size: 12px;
+        color: #94a3b8;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="topbar">
+        <div class="brand">
+          <svg width="30" height="30" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="6" y1="4" x2="34" y2="38" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0EA5E9" />
+                <stop offset="55%" stop-color="#2563EB" />
+                <stop offset="100%" stop-color="#1E1B4B" />
+              </linearGradient>
+            </defs>
+            <path d="M20 3L33.5 8.2C34.4 8.55 35 9.42 35 10.38V19.6C35 28.1 28.7 34.8 20.65 37.3C20.23 37.43 19.77 37.43 19.35 37.3C11.3 34.8 5 28.1 5 19.6V10.38C5 9.42 5.6 8.55 6.5 8.2L20 3Z" fill="url(#g1)" stroke="rgba(255,255,255,0.3)" />
+            <path d="M11.5 19.8C11.9 14.9 15.55 11.5 20 11.5C24.45 11.5 28.1 14.9 28.5 19.8C26.7 18.75 24.8 18.75 23.1 19.8C21.6 18.75 18.4 18.75 16.9 19.8C15.2 18.75 13.3 18.75 11.5 19.8Z" fill="#E0F2FE" />
+            <path d="M20 10V26.2C20 27.6 18.9 28.7 17.5 28.7C16.35 28.7 15.4 27.95 15.15 26.9" stroke="#FDE68A" stroke-width="2.1" stroke-linecap="round" />
+          </svg>
+          Cover<span>Nova</span> · 1-Minute Executive Video Pitch
+        </div>
+        <div class="badge">1080p HD · 60s Synced Voiceover + Motion Graphics</div>
+      </div>
+
+      <div class="stage-wrap" id="stageWrap">
+        <canvas id="stage" width="1920" height="1080"></canvas>
+        <div class="play-overlay" id="playOverlay">
+          <div class="big-play" aria-label="Play 1-minute pitch video">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+          </div>
+          <div style="font-size:15px;font-weight:600;color:#e2e8f0">Click to Play 60-Second CoverNova Pitch</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="timeline-row">
+          <span class="timecode" id="timecode">00:00 / 00:59</span>
+          <input type="range" id="scrubber" min="0" max="59.22" step="0.05" value="0" aria-label="Video timeline" />
+        </div>
+        <div class="btn-row">
+          <div class="btn-group">
+            <button id="playBtn" class="primary">Play Pitch</button>
+            <button id="restartBtn">Restart</button>
+            <button id="ccBtn">Captions: ON</button>
+            <button id="fsBtn">Fullscreen</button>
+          </div>
+          <div class="btn-group">
+            <button id="exportBtn" class="export-btn">Record &amp; Download 60s Video (.webm)</button>
+            <a href="https://github.com/neverthesame-again/Product-Configurator" target="_blank" rel="noreferrer" style="text-decoration:none"><button type="button">CoverNova Source Repo</button></a>
+          </div>
+        </div>
+        <div class="scene-pills" id="scenePills"></div>
+        <div class="status-line" id="statusLine">Ready · Voiceover synced to exact 59.2s narration track.</div>
+      </div>
+    </div>
+
+    <audio id="voiceover" src="./covernova-pitch-voiceover.wav" preload="auto" crossorigin="anonymous"></audio>
+
+    <script>
+      const DURATION = 59.22;
+      const SCENES = [
+        {
+          id: 1,
+          start: 0.0,
+          end: 10.2,
+          tag: '01 · THE MARKET PROBLEM',
+          title: 'Insurance Today Moves Far Too Slowly',
+          caption: 'Insurance today moves far too slowly. Launching one new policy takes 6–12 weeks of manual parsing & IT setup, while buyers wait up to 2 weeks for manual underwriting.',
+        },
+        {
+          id: 2,
+          start: 10.2,
+          end: 24.83,
+          tag: '02 · SOLVING PRODUCT LAUNCH TIME',
+          title: 'Policy PDFs → Live Product in Under 60 Seconds',
+          caption: 'Drop policy PDFs once — our Onboarding Agent extracts UINs, benefits, riders, and formulas, connects BaNCS pricing APIs, and publishes a live product in under 60 seconds.',
+        },
+        {
+          id: 3,
+          start: 24.83,
+          end: 40.55,
+          tag: '03 · OMITTING MANUAL UNDERWRITING',
+          title: 'Zero Manual Underwriting Evaluation Bottlenecks',
+          caption: 'With customer consent, autonomous agents retrieve ABHA medical histories and 3-year e-Verified ITR filings, auto-fill the questionnaire, and score risk with rules + GBDT ML.',
+        },
+        {
+          id: 4,
+          start: 40.55,
+          end: 51.4,
+          tag: '04 · INSTANT STP & GUIDED BUYING',
+          title: 'Instant Approvals, Counter-Offers & Live Simulators',
+          caption: 'Instead of days of human back-and-forth and customer drop-offs, buyers get instant straight-through approvals, counter-offers, live simulators, and our AI Advisor.',
+        },
+        {
+          id: 5,
+          start: 51.4,
+          end: DURATION,
+          tag: '05 · THE COVERNOVA IMPACT',
+          title: 'Months to Minutes. Weeks to Seconds.',
+          caption: 'Months to minutes for insurers. Weeks to seconds for customers. CoverNova — autonomous insurance configuration and underwriting.',
+        },
+      ];
+
+      const canvas = document.getElementById('stage');
+      const ctx = canvas.getContext('2d');
+      const audio = document.getElementById('voiceover');
+      const playOverlay = document.getElementById('playOverlay');
+      const playBtn = document.getElementById('playBtn');
+      const restartBtn = document.getElementById('restartBtn');
+      const ccBtn = document.getElementById('ccBtn');
+      const fsBtn = document.getElementById('fsBtn');
+      const exportBtn = document.getElementById('exportBtn');
+      const scrubber = document.getElementById('scrubber');
+      const timecode = document.getElementById('timecode');
+      const statusLine = document.getElementById('statusLine');
+      const scenePills = document.getElementById('scenePills');
+
+      let showCaptions = true;
+      let isPlaying = false;
+      let isRecording = false;
+      let simTime = 0;
+      let lastFrame = performance.now();
+      let audioCtx = null;
+      let mediaDest = null;
+      let audioSourceConnected = false;
+
+      // Render Scene Jump Pills
+      SCENES.forEach((s) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'scene-pill';
+        b.dataset.sceneId = String(s.id);
+        b.innerHTML = `<span class="t">${fmtTime(s.start)} – ${fmtTime(s.end)}</span><span class="l">${s.tag.slice(5)}</span>`;
+        b.onclick = () => seekTo(s.start + 0.02);
+        scenePills.appendChild(b);
+      });
+
+      function fmtTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      function easeOutCubic(t) {
+        const c = Math.max(0, Math.min(1, t));
+        return 1 - Math.pow(1 - c, 3);
+      }
+
+      function roundRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function drawWrappedText(text, x, y, maxW, lineH, align = 'left') {
+        ctx.textAlign = align;
+        const words = text.split(' ');
+        let line = '';
+        let cy = y;
+        for (const w of words) {
+          const test = line ? `${line} ${w}` : w;
+          if (ctx.measureText(test).width > maxW && line) {
+            ctx.fillText(line, x, cy);
+            line = w;
+            cy += lineH;
+          } else {
+            line = test;
+          }
+        }
+        if (line) ctx.fillText(line, x, cy);
+      }
+
+      function drawBackground(t, accentHue) {
+        const grad = ctx.createLinearGradient(0, 0, 1920, 1080);
+        grad.addColorStop(0, '#071021');
+        grad.addColorStop(0.5, '#0f2040');
+        grad.addColorStop(1, '#0b1930');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1920, 1080);
+
+        // Subtle moving ambient glows
+        const g1 = ctx.createRadialGradient(
+          360 + Math.sin(t * 0.4) * 90,
+          240 + Math.cos(t * 0.35) * 60,
+          20,
+          360,
+          240,
+          620
+        );
+        g1.addColorStop(0, accentHue);
+        g1.addColorStop(1, 'rgba(14, 165, 233, 0)');
+        ctx.fillStyle = g1;
+        ctx.fillRect(0, 0, 1920, 1080);
+
+        const g2 = ctx.createRadialGradient(
+          1560 + Math.cos(t * 0.3) * 80,
+          820 + Math.sin(t * 0.4) * 50,
+          20,
+          1560,
+          820,
+          560
+        );
+        g2.addColorStop(0, 'rgba(16, 185, 129, 0.14)');
+        g2.addColorStop(1, 'rgba(16, 185, 129, 0)');
+        ctx.fillStyle = g2;
+        ctx.fillRect(0, 0, 1920, 1080);
+
+        // Subtle geometric grid
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= 1920; x += 96) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, 1080);
+          ctx.stroke();
+        }
+        for (let y = 0; y <= 1080; y += 96) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(1920, y);
+          ctx.stroke();
+        }
+      }
+
+      function drawBrandHeader(scene, t) {
+        // Brand mark top-left
+        ctx.save();
+        roundRect(84, 58, 52, 52, 14);
+        const sg = ctx.createLinearGradient(84, 58, 136, 110);
+        sg.addColorStop(0, '#0ea5e9');
+        sg.addColorStop(1, '#1d4ed8');
+        ctx.fillStyle = sg;
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 26px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('C', 110, 93);
+
+        ctx.textAlign = 'left';
+        ctx.font = '700 28px Inter, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText('Cover', 150, 93);
+        const w = ctx.measureText('Cover').width;
+        ctx.fillStyle = '#7dd3fc';
+        ctx.fillText('Nova', 150 + w, 93);
+
+        // Scene badge top-right
+        ctx.font = '700 18px "JetBrains Mono", monospace';
+        const badgeW = ctx.measureText(scene.tag).width + 38;
+        roundRect(1920 - 84 - badgeW, 64, badgeW, 40, 20);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.45)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = '#bae6fd';
+        ctx.textAlign = 'center';
+        ctx.fillText(scene.tag, 1920 - 84 - badgeW / 2, 90);
+
+        // Top progress bar
+        ctx.fillStyle = 'rgba(255,255,255,0.1)';
+        ctx.fillRect(0, 0, 1920, 6);
+        const pg = ctx.createLinearGradient(0, 0, 1920, 0);
+        pg.addColorStop(0, '#38bdf8');
+        pg.addColorStop(1, '#10b981');
+        ctx.fillStyle = pg;
+        ctx.fillRect(0, 0, 1920 * Math.min(1, t / DURATION), 6);
+        ctx.restore();
+      }
+
+      function drawScene1(localT, dur) {
+        const p = easeOutCubic(localT / 1.1);
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#fca5a5';
+        ctx.font = '700 22px "JetBrains Mono", monospace';
+        ctx.fillText('THE INDUSTRY BOTTLENECK', 92, 200);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 68px Inter, sans-serif';
+        ctx.fillText('Insurance Today Moves', 92, 282);
+        ctx.fillStyle = '#f87171';
+        ctx.fillText('Far Too Slowly.', 92, 360);
+        ctx.restore();
+
+        const cards = [
+          {
+            delay: 0.5,
+            num: '6 – 12 Weeks',
+            label: 'To Launch 1 New Insurance Product',
+            desc: 'Manual PDF reading, spreadsheet rate-table transcription, IT coding & QA cycles.',
+            color: '#f87171',
+            bg: 'rgba(239, 68, 68, 0.12)',
+            border: 'rgba(248, 113, 113, 0.45)',
+          },
+          {
+            delay: 2.2,
+            num: '5 – 14 Days',
+            label: 'Manual Underwriting Wait Time',
+            desc: 'Manual paper forms, medical review queues, ITR verification & human back-and-forth.',
+            color: '#fbbf24',
+            bg: 'rgba(245, 158, 11, 0.12)',
+            border: 'rgba(251, 191, 36, 0.45)',
+          },
+          {
+            delay: 4.0,
+            num: '40%+ Drop-Off',
+            label: 'Lost High-Intent Customers',
+            desc: 'Confusing jargon, opaque pricing & multi-day evaluation friction kill conversion.',
+            color: '#fb7185',
+            bg: 'rgba(244, 63, 94, 0.12)',
+            border: 'rgba(251, 113, 133, 0.45)',
+          },
+        ];
+
+        cards.forEach((c, i) => {
+          const cp = easeOutCubic((localT - c.delay) / 0.9);
+          const x = 92 + i * 590;
+          const y = 445 + (1 - cp) * 40;
+          ctx.save();
+          ctx.globalAlpha = cp;
+          roundRect(x, y, 550, 355, 24);
+          ctx.fillStyle = c.bg;
+          ctx.fill();
+          ctx.strokeStyle = c.border;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = c.color;
+          ctx.font = '800 58px Inter, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(c.num, x + 36, y + 106);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 26px Inter, sans-serif';
+          ctx.fillText(c.label, x + 36, y + 168);
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '400 22px Inter, sans-serif';
+          drawWrappedText(c.desc, x + 36, y + 220, 478, 34);
+          ctx.restore();
+        });
+      }
+
+      function drawScene2(localT, dur) {
+        const p = easeOutCubic(localT / 1.0);
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = '700 22px "JetBrains Mono", monospace';
+        ctx.fillText('AUTONOMOUS PRODUCT ONBOARDING AGENT', 92, 196);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 62px Inter, sans-serif';
+        ctx.fillText('Upload Policy PDFs Once.', 92, 274);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText('Go Live in Under 60 Seconds.', 92, 346);
+        ctx.restore();
+
+        // 4-step animated pipeline
+        const steps = [
+          { icon: 'PDF', title: '1. Ingest Docs', sub: 'Reads 1–3 policy PDFs & images directly', color: '#38bdf8' },
+          { icon: 'AI', title: '2. Extract Rules', sub: 'UIN, insurer, benefits, riders, terms & formulas', color: '#818cf8' },
+          { icon: 'API', title: '3. BaNCS Pricing', sub: 'Maps decoupled Java Spring Boot calculation API', color: '#f59e0b' },
+          { icon: 'LIVE', title: '4. Publish & Persist', sub: 'Live simulator, AI Advisor & SQL DB persisted', color: '#10b981' },
+        ];
+
+        const activeIdx = Math.min(3, Math.floor((localT / (dur - 2)) * 4));
+
+        steps.forEach((st, i) => {
+          const sp = easeOutCubic((localT - 0.6 - i * 1.1) / 0.8);
+          const x = 92 + i * 448;
+          const y = 435;
+          ctx.save();
+          ctx.globalAlpha = sp;
+
+          // Connector arrow
+          if (i < steps.length - 1) {
+            ctx.strokeStyle = i < activeIdx ? '#38bdf8' : 'rgba(148,163,184,0.28)';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(x + 404, y + 125);
+            ctx.lineTo(x + 448, y + 125);
+            ctx.stroke();
+          }
+
+          roundRect(x, y, 404, 255, 22);
+          ctx.fillStyle = i <= activeIdx ? 'rgba(20, 35, 63, 0.92)' : 'rgba(15, 23, 42, 0.55)';
+          ctx.fill();
+          ctx.strokeStyle = i === activeIdx ? st.color : 'rgba(148, 163, 184, 0.25)';
+          ctx.lineWidth = i === activeIdx ? 3 : 1.5;
+          ctx.stroke();
+
+          roundRect(x + 28, y + 28, 86, 44, 12);
+          ctx.fillStyle = st.color;
+          ctx.fill();
+          ctx.fillStyle = '#0b152a';
+          ctx.font = '800 20px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(st.icon, x + 71, y + 57);
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 28px Inter, sans-serif';
+          ctx.fillText(st.title, x + 28, y + 124);
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '400 21px Inter, sans-serif';
+          drawWrappedText(st.sub, x + 28, y + 168, 348, 31);
+          ctx.restore();
+        });
+
+        // Before vs After Time Comparison Bar
+        const bp = easeOutCubic((localT - 6.0) / 1.0);
+        ctx.save();
+        ctx.globalAlpha = bp;
+        roundRect(92, 742, 1736, 130, 20);
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.1)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.4)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 22px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Legacy Launch Cycle: 6–12 Weeks', 132, 792);
+        roundRect(530, 770, 920, 26, 13);
+        ctx.fillStyle = 'rgba(248, 113, 113, 0.35)';
+        ctx.fill();
+
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = '700 24px Inter, sans-serif';
+        ctx.fillText('CoverNova Onboarding Agent:', 132, 845);
+        roundRect(530, 822, 68, 28, 14);
+        ctx.fillStyle = '#10b981';
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 28px "JetBrains Mono", monospace';
+        ctx.fillText('< 60 SECONDS  (99.8% Faster)', 618, 845);
+        ctx.restore();
+      }
+
+      function drawScene3(localT, dur) {
+        const p = easeOutCubic(localT / 1.0);
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#34d399';
+        ctx.font = '700 22px "JetBrains Mono", monospace';
+        ctx.fillText('HOW MANUAL EVALUATION IS COMPLETELY OMITTED', 92, 194);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 60px Inter, sans-serif';
+        ctx.fillText('Autonomous Agentic Underwriting', 92, 270);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '500 28px Inter, sans-serif';
+        ctx.fillText('Zero paper forms · Zero manual data entry · Zero human underwriting queue', 92, 322);
+        ctx.restore();
+
+        // Left stack: 3 Autonomous Verification Agents
+        const agents = [
+          {
+            delay: 0.8,
+            badge: 'ABHA / ABDM',
+            title: 'Consent-Gated Medical Agent',
+            desc: 'Retrieves FHIR lab panels (HbA1c, lipids, ECG), vitals & diagnoses automatically.',
+            color: '#10b981',
+          },
+          {
+            delay: 2.5,
+            badge: 'ITD e-VERIFY',
+            title: '3-Year ITR Financial Agent',
+            desc: 'Pulls e-Verified ITR PDFs, computes 3-year CAGR, HLV capacity & PIR affordability.',
+            color: '#38bdf8',
+          },
+          {
+            delay: 4.3,
+            badge: 'ZERO-ENTRY',
+            title: 'Auto-Filled Questionnaire',
+            desc: '100% of underwriting questions populated directly from verified medical & tax records.',
+            color: '#a78bfa',
+          },
+        ];
+
+        agents.forEach((a, i) => {
+          const ap = easeOutCubic((localT - a.delay) / 0.8);
+          const x = 92;
+          const y = 376 + i * 168;
+          ctx.save();
+          ctx.globalAlpha = ap;
+          roundRect(x, y, 890, 146, 20);
+          ctx.fillStyle = 'rgba(20, 35, 63, 0.9)';
+          ctx.fill();
+          ctx.strokeStyle = a.color;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          roundRect(x + 26, y + 26, 174, 36, 18);
+          ctx.fillStyle = a.color;
+          ctx.fill();
+          ctx.fillStyle = '#0b152a';
+          ctx.font = '800 16px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(a.badge, x + 113, y + 50);
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 28px Inter, sans-serif';
+          ctx.fillText(a.title, x + 220, y + 54);
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '400 21px Inter, sans-serif';
+          drawWrappedText(a.desc, x + 26, y + 102, 835, 30);
+          ctx.restore();
+        });
+
+        // Right card: Deterministic Rules + GBDT ML Risk Engine
+        const rp = easeOutCubic((localT - 6.2) / 1.0);
+        ctx.save();
+        ctx.globalAlpha = rp;
+        const rx = 1030;
+        const ry = 376;
+        roundRect(rx, ry, 798, 482, 24);
+        const rg = ctx.createLinearGradient(rx, ry, rx + 798, ry + 482);
+        rg.addColorStop(0, '#14233f');
+        rg.addColorStop(1, '#0e364c');
+        ctx.fillStyle = rg;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#7dd3fc';
+        ctx.font = '700 18px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('DUAL-ENGINE DECISION CORE', rx + 36, ry + 54);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 34px Inter, sans-serif';
+        ctx.fillText('Deterministic Rules + GBDT ML', rx + 36, ry + 104);
+
+        // Animated score bars
+        const dims = [
+          { name: 'Financial Capacity (HLV & PIR)', score: 92, color: '#10b981' },
+          { name: 'ABHA Clinical & Lab Profile', score: 89, color: '#10b981' },
+          { name: 'Income Stability (3-Yr ITR)', score: 95, color: '#38bdf8' },
+          { name: 'GBDT Mortality Risk Confidence', score: 94, color: '#38bdf8' },
+        ];
+        const barAnim = easeOutCubic((localT - 7.0) / 1.6);
+        dims.forEach((d, idx) => {
+          const dy = ry + 158 + idx * 58;
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = '600 19px Inter, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(d.name, rx + 36, dy);
+          ctx.textAlign = 'right';
+          ctx.font = '700 19px "JetBrains Mono", monospace';
+          ctx.fillStyle = d.color;
+          ctx.fillText(`${Math.round(d.score * barAnim)}/100`, rx + 762, dy);
+
+          roundRect(rx + 36, dy + 12, 726, 14, 7);
+          ctx.fillStyle = 'rgba(255,255,255,0.12)';
+          ctx.fill();
+          roundRect(rx + 36, dy + 12, 726 * (d.score / 100) * barAnim, 14, 7);
+          ctx.fillStyle = d.color;
+          ctx.fill();
+        });
+
+        // Instant STP pill at bottom
+        roundRect(rx + 36, ry + 398, 726, 56, 14);
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
+        ctx.fill();
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = '800 22px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('✓  INSTANT STRAIGHT-THROUGH DECISION · NO HUMAN QUEUE', rx + 399, ry + 434);
+        ctx.restore();
+      }
+
+      function drawScene4(localT, dur) {
+        const p = easeOutCubic(localT / 0.9);
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = '700 22px "JetBrains Mono", monospace';
+        ctx.fillText('COMPLETE CUSTOMER EXPERIENCE', 92, 196);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 62px Inter, sans-serif';
+        ctx.fillText('Instant Clarity. Zero Drop-Offs.', 92, 274);
+        ctx.restore();
+
+        const features = [
+          {
+            delay: 0.4,
+            tag: 'INSTANT STP',
+            title: 'Immediate Approvals & Counter-Offers',
+            desc: 'Automated Sum Assured & premium counter-offers computed instantly when cover exceeds HLV caps — zero manual delays.',
+            accent: '#10b981',
+          },
+          {
+            delay: 1.8,
+            tag: 'LIVE SIMULATORS',
+            title: 'Interactive Payout & Premium Calculators',
+            desc: 'Real-time BaNCS API sliders, age-band schedules, and graphical GST/rebate splits for every insurance product.',
+            accent: '#38bdf8',
+          },
+          {
+            delay: 3.2,
+            tag: 'AI ADVISOR',
+            title: 'Plain-English Guided Plan Discovery',
+            desc: 'Nova recommends the best plan across flagship and newly uploaded policies in seconds — zero insurance jargon.',
+            accent: '#f59e0b',
+          },
+        ];
+
+        features.forEach((f, i) => {
+          const fp = easeOutCubic((localT - f.delay) / 0.85);
+          const x = 92 + i * 590;
+          const y = 365 + (1 - fp) * 35;
+          ctx.save();
+          ctx.globalAlpha = fp;
+          roundRect(x, y, 550, 460, 24);
+          ctx.fillStyle = 'rgba(20, 35, 63, 0.88)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Top accent bar
+          roundRect(x, y, 550, 10, 6);
+          ctx.fillStyle = f.accent;
+          ctx.fill();
+
+          roundRect(x + 34, y + 44, 185, 36, 18);
+          ctx.fillStyle = 'rgba(255,255,255,0.08)';
+          ctx.fill();
+          ctx.fillStyle = f.accent;
+          ctx.font = '800 16px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(f.tag, x + 126, y + 68);
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 34px Inter, sans-serif';
+          drawWrappedText(f.title, x + 34, y + 136, 480, 44);
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '400 23px Inter, sans-serif';
+          drawWrappedText(f.desc, x + 34, y + 258, 480, 36);
+          ctx.restore();
+        });
+      }
+
+      function drawScene5(localT, dur) {
+        const p = easeOutCubic(localT / 1.0);
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.textAlign = 'center';
+
+        // Two big hero KPI pills
+        const stats = [
+          { x: 480, top: 'FOR INSURERS', big: 'Months → Minutes', sub: 'Autonomous Policy Onboarding & BaNCS API Sync', color: '#38bdf8' },
+          { x: 1440, top: 'FOR CUSTOMERS', big: 'Weeks → Seconds', sub: 'Consent-Gated ABHA + ITR Instant Underwriting', color: '#10b981' },
+        ];
+        stats.forEach((st, idx) => {
+          const sp = easeOutCubic((localT - idx * 0.6) / 0.8);
+          ctx.save();
+          ctx.globalAlpha = sp;
+          roundRect(st.x - 390, 210, 780, 230, 26);
+          ctx.fillStyle = 'rgba(20, 35, 63, 0.88)';
+          ctx.fill();
+          ctx.strokeStyle = st.color;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.fillStyle = st.color;
+          ctx.font = '700 20px "JetBrains Mono", monospace';
+          ctx.fillText(st.top, st.x, 266);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 62px Inter, sans-serif';
+          ctx.fillText(st.big, st.x, 348);
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '500 23px Inter, sans-serif';
+          ctx.fillText(st.sub, st.x, 404);
+          ctx.restore();
+        });
+
+        // Closing brand lockup
+        const cp = easeOutCubic((localT - 1.8) / 1.0);
+        ctx.globalAlpha = cp;
+        ctx.font = '800 96px Inter, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        const left = 'Cover';
+        const right = 'Nova';
+        const totalW = ctx.measureText(left + right).width;
+        const startX = 960 - totalW / 2;
+        ctx.textAlign = 'left';
+        ctx.fillText(left, startX, 640);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText(right, startX + ctx.measureText(left).width, 640);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '500 32px Inter, sans-serif';
+        ctx.fillText('Autonomous Insurance Product Configuration & Straight-Through Underwriting', 960, 712);
+
+        roundRect(660, 756, 600, 56, 28);
+        ctx.fillStyle = 'rgba(14, 165, 233, 0.16)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = '#bae6fd';
+        ctx.font = '600 22px "JetBrains Mono", monospace';
+        ctx.fillText('Product Studio · BaNCS API · ABHA & ITR · GBDT ML', 960, 792);
+        ctx.restore();
+      }
+
+      function drawCaptions(text) {
+        if (!showCaptions) return;
+        ctx.save();
+        roundRect(140, 932, 1640, 108, 18);
+        ctx.fillStyle = 'rgba(6, 12, 24, 0.84)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '500 25px Inter, sans-serif';
+        drawWrappedText(text, 960, 976, 1560, 36, 'center');
+        ctx.restore();
+      }
+
+      function render(t) {
+        const clamped = Math.max(0, Math.min(DURATION, t));
+        const scene = SCENES.find((s) => clamped >= s.start && clamped < s.end) || SCENES[SCENES.length - 1];
+        const localT = clamped - scene.start;
+        const sceneDur = scene.end - scene.start;
+
+        const hues = [
+          'rgba(239, 68, 68, 0.18)',
+          'rgba(14, 165, 233, 0.22)',
+          'rgba(16, 185, 129, 0.20)',
+          'rgba(56, 189, 248, 0.20)',
+          'rgba(14, 165, 233, 0.24)',
+        ];
+        drawBackground(clamped, hues[scene.id - 1]);
+        drawBrandHeader(scene, clamped);
+
+        if (scene.id === 1) drawScene1(localT, sceneDur);
+        else if (scene.id === 2) drawScene2(localT, sceneDur);
+        else if (scene.id === 3) drawScene3(localT, sceneDur);
+        else if (scene.id === 4) drawScene4(localT, sceneDur);
+        else drawScene5(localT, sceneDur);
+
+        drawCaptions(scene.caption);
+
+        scrubber.value = clamped.toFixed(2);
+        timecode.textContent = `${fmtTime(clamped)} / ${fmtTime(DURATION)}`;
+        document.querySelectorAll('.scene-pill').forEach((el) => {
+          el.classList.toggle('active', Number(el.dataset.sceneId) === scene.id);
+        });
+      }
+
+      function tick(now) {
+        const dt = (now - lastFrame) / 1000;
+        lastFrame = now;
+        if (isPlaying) {
+          if (!audio.paused && !Number.isNaN(audio.currentTime)) {
+            simTime = audio.currentTime;
+          } else {
+            simTime += dt;
+          }
+          if (simTime >= DURATION) {
+            simTime = DURATION;
+            isPlaying = false;
+            playBtn.textContent = 'Replay Pitch';
+            playOverlay.classList.remove('hidden');
+          }
+        }
+        render(simTime);
+        requestAnimationFrame(tick);
+      }
+
+      function ensureAudioGraph() {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        if (!audioSourceConnected) {
+          const src = audioCtx.createMediaElementSource(audio);
+          mediaDest = audioCtx.createMediaStreamDestination();
+          src.connect(audioCtx.destination);
+          src.connect(mediaDest);
+          audioSourceConnected = true;
+        }
+      }
+
+      async function startPlay() {
+        if (simTime >= DURATION - 0.1) simTime = 0;
+        audio.currentTime = simTime;
+        try {
+          if (audioCtx && audioCtx.state === 'suspended') await audioCtx.resume();
+          await audio.play();
+        } catch (err) {
+          statusLine.textContent = 'Playing silent visual preview (unmute browser audio if blocked).';
+        }
+        isPlaying = true;
+        playOverlay.classList.add('hidden');
+        playBtn.textContent = 'Pause';
+      }
+
+      function pausePlay() {
+        audio.pause();
+        isPlaying = false;
+        playBtn.textContent = 'Play Pitch';
+        playOverlay.classList.remove('hidden');
+      }
+
+      function seekTo(sec) {
+        simTime = Math.max(0, Math.min(DURATION, sec));
+        audio.currentTime = simTime;
+        render(simTime);
+      }
+
+      playOverlay.onclick = () => startPlay();
+      playBtn.onclick = () => (isPlaying ? pausePlay() : startPlay());
+      restartBtn.onclick = () => {
+        seekTo(0);
+        startPlay();
+      };
+      ccBtn.onclick = () => {
+        showCaptions = !showCaptions;
+        ccBtn.textContent = `Captions: ${showCaptions ? 'ON' : 'OFF'}`;
+      };
+      fsBtn.onclick = () => {
+        const el = document.getElementById('stageWrap');
+        if (document.fullscreenElement) document.exitFullscreen();
+        else el.requestFullscreen?.();
+      };
+      scrubber.oninput = (e) => seekTo(Number(e.target.value));
+      audio.onended = () => {
+        isPlaying = false;
+        simTime = DURATION;
+        playBtn.textContent = 'Replay Pitch';
+        playOverlay.classList.remove('hidden');
+      };
+
+      // 1-Click Full 60s Video + Voiceover Exporter (.webm)
+      exportBtn.onclick = async () => {
+        if (isRecording) return;
+        isRecording = true;
+        exportBtn.disabled = true;
+        exportBtn.textContent = 'Recording 60s Pitch Video…';
+        statusLine.textContent = 'Recording real-time 1080p video + synced voiceover (59s). Keep this tab active…';
+
+        try {
+          ensureAudioGraph();
+          const videoStream = canvas.captureStream(30);
+          const combined = new MediaStream([
+            ...videoStream.getVideoTracks(),
+            ...mediaDest.stream.getAudioTracks(),
+          ]);
+
+          const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+            ? 'video/webm;codecs=vp9,opus'
+            : 'video/webm';
+          const recorder = new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 6_000_000 });
+          const chunks = [];
+          recorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+          };
+          recorder.onstop = () => {
+            const blob = new Blob(chunks, { type: 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'CoverNova-1Min-Pitch.webm';
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 10_000);
+            isRecording = false;
+            exportBtn.disabled = false;
+            exportBtn.textContent = 'Record & Download 60s Video (.webm)';
+            statusLine.textContent = 'Export complete! Downloaded CoverNova-1Min-Pitch.webm (1080p HD with voiceover).';
+          };
+
+          seekTo(0);
+          recorder.start(250);
+          await startPlay();
+
+          const stopWhenDone = () => {
+            if (simTime >= DURATION - 0.05 || audio.ended) {
+              if (recorder.state !== 'inactive') recorder.stop();
+            } else {
+              setTimeout(stopWhenDone, 250);
+            }
+          };
+          setTimeout(stopWhenDone, 500);
+        } catch (err) {
+          isRecording = false;
+          exportBtn.disabled = false;
+          exportBtn.textContent = 'Record & Download 60s Video (.webm)';
+          statusLine.textContent = `Export failed: ${err?.message || err}`;
+        }
+      };
+
+      render(0);
+      requestAnimationFrame(tick);
+    </script>
+  </body>
+</html>
